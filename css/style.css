@@ -160,15 +160,6 @@ a.card:hover h3, a.card:focus h3 { color: var(--gold-dark); }
 .pub-authors a { color: var(--gold-dark); }
 .pub-authors strong { color: var(--ink); }
 .pub-venue { font-style: italic; font-size: 0.93rem; }
-.pub-cites {
-  display: inline-block;
-  font-size: 0.8rem;
-  color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 0 0.35rem;
-  margin-left: 0.25rem;
-}
 
 .pub-type {
   display: inline-block;
@@ -209,8 +200,8 @@ a.card:hover h3, a.card:focus h3 { color: var(--gold-dark); }
   font-size: 0.9rem;
 }
 .year-nav a:hover, .year-nav a:focus { background: var(--gold); color: #000; }
-h2 .count { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
-h2[id] { scroll-margin-top: 1rem; }
+h2 .count, h3 .count { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
+h2[id], h3[id] { scroll-margin-top: 1rem; }
 
 /* Member pages */
 .member-head { border-bottom: 1px solid var(--line); padding-bottom: 1rem; margin-bottom: 1rem; }

@@ -255,6 +255,18 @@ def alphabetical(members):
     return sorted(members, key=sort_name)
 
 
+DEGREE_FIELDS = ('year', 'thesis', 'institution', 'co_advisor')
+
+
+def in_group(m, gid):
+    """The member as listed in one group: "by_group" in members.json holds the year, thesis etc. of a second
+    degree, e.g. {"ms-grad": {"year": "2018"}} for a PhD graduate who also did an MS in the lab."""
+    extra = m.get('by_group', {}).get(gid)
+    if extra is None:
+        return m
+    return {**{k: v for k, v in m.items() if k not in DEGREE_FIELDS}, **extra}
+
+
 def display_name(m):
     return f'{m["honorific"]}&nbsp;{esc(m["name"])}' if m.get('honorific') else esc(m['name'])
 
@@ -421,8 +433,7 @@ def render_pub(r, self_slug=None, prefix=''):
     year = f' {r["year"]}.' if r['year'] and not r['year_in_venue'] else ''
     tag = f' <span class="pub-type">{TYPE_LABELS[r["type"]]}</span>' if r['type'] in TYPE_LABELS else ''
     pdf = f' <a class="pub-pdf" href="{prefix}{attr(r["pdf"])}">PDF</a>' if r.get('pdf') else ''
-    cites = f' <span class="pub-cites">Cited by {r["cites"]}</span>' if r['cites'] else ''
-    return f'<li>{title}<br><span class="pub-authors">{authors}</span>{venue}{year}{tag}{pdf}{cites}</li>'
+    return f'<li>{title}<br><span class="pub-authors">{authors}</span>{venue}{year}{tag}{pdf}</li>'
 
 
 def render_scholar(a, self_slug=None, prefix=''):
@@ -494,10 +505,16 @@ def member_page(m, cfg, groups, works, match, scholar, ov):
     out.append('      </header>\n')
 
     facts = []
-    if m.get('year'):
-        facts.append(f'<dt>Graduated</dt><dd>{esc(m["year"])}</dd>')
-    if m.get('thesis'):
-        facts.append(f'<dt>Thesis</dt><dd><em>{esc(m["thesis"])}</em></dd>')
+    degrees = [g for g in m['groups'] if groups[g].get('degree')]
+    if len(degrees) > 1:    # e.g. an MS and a PhD in the lab: one line per degree
+        done = [(groups[g]['degree'], in_group(m, g)) for g in degrees]
+        facts.append('<dt>Graduated</dt><dd>' + '; '.join(f'{d} {esc(x["year"])}' for d, x in done if x.get('year')) + '</dd>')
+        facts += [f'<dt>{d} thesis</dt><dd><em>{esc(x["thesis"])}</em></dd>' for d, x in done if x.get('thesis')]
+    else:
+        if m.get('year'):
+            facts.append(f'<dt>Graduated</dt><dd>{esc(m["year"])}</dd>')
+        if m.get('thesis'):
+            facts.append(f'<dt>Thesis</dt><dd><em>{esc(m["thesis"])}</em></dd>')
     if m.get('institution'):
         facts.append(f'<dt>Institution</dt><dd>{esc(m["institution"])}</dd>')
     if m.get('co_advisor'):
@@ -554,6 +571,23 @@ def member_page(m, cfg, groups, works, match, scholar, ov):
     return ''.join(out)
 
 
+def roster(ms, show_year=True):
+    """A People page list: name, then thesis, year (unless listed under a year heading), institution, co-advisor."""
+    out = ['      <ul class="roster">\n']
+    for m in ms:
+        detail = ''
+        if m.get('thesis'):
+            detail += f' &mdash; <em>{esc(m["thesis"])}</em>'
+        if show_year and m.get('year'):
+            detail += f'{"," if m.get("thesis") else " &mdash;"} {esc(m["year"])}'
+        extra = '; '.join(x for x in (m.get('institution'), m.get('co_advisor') and f'co-advised with {m["co_advisor"]}') if x)
+        if extra:
+            detail += f' <span class="note">({esc(extra)})</span>'
+        out.append(f'        <li><a href="people/{m["slug"]}.html">{esc(m["name"])}</a>{detail}</li>\n')
+    out.append('      </ul>\n')
+    return ''.join(out)
+
+
 def people_page(cfg, groups):
     out = [header('People', 'people.html')]
     out.append('      <h1>People</h1>\n')
@@ -562,6 +596,8 @@ def people_page(cfg, groups):
         if not ms:
             continue
         out.append(f'\n      <h2>{esc(g["label"])}</h2>\n')
+        if g.get('note'):
+            out.append(f'      <p class="note">{g["note"]}</p>\n')
         if g['id'] == 'faculty':
             out.append('      <div class="cards">\n')
             for m in ms:
@@ -571,18 +607,21 @@ def people_page(cfg, groups):
                            f'        </a>\n')
             out.append('      </div>\n')
             continue
-        out.append('      <ul class="roster">\n')
+        ms = [in_group(m, g['id']) for m in ms]
+        if not g.get('degree'):           # current students: one list
+            out.append(roster(ms))
+            continue
+        # graduates: one list per year, newest first, with a row of links to each year
+        years = {}
         for m in ms:
-            detail = ''
-            if m.get('thesis'):
-                detail += f' &mdash; <em>{esc(m["thesis"])}</em>'
-            if m.get('year'):
-                detail += f'{"," if m.get("thesis") else " &mdash;"} {esc(m["year"])}'
-            extra = '; '.join(x for x in (m.get('institution'), m.get('co_advisor') and f'co-advised with {m["co_advisor"]}') if x)
-            if extra:
-                detail += f' <span class="note">({esc(extra)})</span>'
-            out.append(f'        <li><a href="people/{m["slug"]}.html">{esc(m["name"])}</a>{detail}</li>\n')
-        out.append('      </ul>\n')
+            years.setdefault(str(m.get('year') or 'Year unknown'), []).append(m)
+        order = sorted((y for y in years if y.isdigit()), reverse=True) + [y for y in years if not y.isdigit()]
+        anchor = lambda y: f'{g["id"]}-{y if y.isdigit() else "unknown"}'
+        out.append('      <nav class="year-nav" aria-label="Jump to year">\n'
+                   + ''.join(f'        <a href="#{anchor(y)}">{esc(y)}</a>\n' for y in order) + '      </nav>\n')
+        for y in order:
+            out.append(f'      <h3 id="{anchor(y)}">{esc(y)} <span class="count">({len(years[y])})</span></h3>\n')
+            out.append(roster(years[y], show_year=False))
     if cfg.get('hidden_legacy_roster'):
         safe = [x.replace('--', '- -') for x in cfg['hidden_legacy_roster']]   # '--' would end the comment early
         out.append('\n      <!-- Former roster from the legacy site, hidden:\n        '

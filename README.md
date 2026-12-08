@@ -64,9 +64,14 @@ The build fills them from the data files.
      current students, their page lists the papers on that profile. Graduates show only papers written with the lab;
      give them a `links` entry `"Google Scholar": "<profile URL>"` instead.
    - `year`, `thesis`, `institution`, `co_advisor`, `bio`, `links`: shown on the person's page.
+   - `by_group`: for someone in two graduate groups, e.g. a PhD graduate who also did an MS in the lab. Keep the PhD
+     details in `year`/`thesis` and put the other degree here: `"by_group": {"ms-grad": {"year": "2018"}}`.
    - `sort_name`: only if the alphabetical position is wrong. Lists are sorted by surname, and prefixes such as
-     "Al" stay with the surname, so "Ali Al Shami" files under A. Empty groups
-     (for example no current Master's students) are left off the People page.
+     "Al" stay with the surname, so "Ali Al Shami" files under A.
+
+   Each entry in `groups` has a `label` (the People page heading), a `role` (shown on member pages), and optionally a
+   `degree` (`PhD`, `MS`) and a `note` shown under the heading. Empty groups (for example no current Master's
+   students) are left off the People page.
 2. Rebuild:
 
    ```sh

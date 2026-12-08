@@ -1,5 +1,5 @@
 {
-  "_comment": "Source of truth for the People page and the pages in people/. Edit this file, then run: python3 tools/build.py  (add --fetch to refresh publications). Fields: openalex_ids/aliases match a member on OpenAlex records; scholar_names (e.g. \"S Khapre\") match the abbreviated author lists on Dr. Kalita's Google Scholar profile; scholar_id is the member's own Scholar profile id (the user= part of the URL).. 'openalex_ids' / 'aliases' are used to find each member's papers among the faculty's OpenAlex records. bio: list of paragraphs for the About section (HTML allowed); leave [] to show an empty About section. Lists are alphabetical by surname; set \"sort_name\" (e.g. \"Al Shami, Ali\") if the guess from the name is wrong.",
+  "_comment": "Source of truth for the People page and the pages in people/. Edit this file, then run: python3 tools/build.py  (add --fetch to refresh publications). Fields: openalex_ids/aliases match a member on OpenAlex records; scholar_names (e.g. \"S Khapre\") match the abbreviated author lists on Dr. Kalita's Google Scholar profile; scholar_id is the member's own Scholar profile id (the user= part of the URL).. 'openalex_ids' / 'aliases' are used to find each member's papers among the faculty's OpenAlex records. bio: list of paragraphs for the About section (HTML allowed); leave [] to show an empty About section. Lists are alphabetical by surname; set \"sort_name\" (e.g. \"Al Shami, Ali\") if the guess from the name is wrong. A member in two graduate groups (MS and PhD) keeps the PhD details in year/thesis and the other degree in \"by_group\", e.g. \"by_group\": {\"ms-grad\": {\"year\": \"2018\"}}.",
   "faculty_openalex_ids": [
     "A5049180880",
     "A5150807679",
@@ -23,12 +23,15 @@
     {
       "id": "phd-grad",
       "label": "Graduated PhD Students",
-      "role": "PhD graduate"
+      "role": "PhD graduate",
+      "degree": "PhD"
     },
     {
       "id": "ms-grad",
       "label": "Graduated MS Students",
-      "role": "MS graduate"
+      "role": "MS graduate",
+      "degree": "MS",
+      "note": "All at UCCS. This list is incomplete: if you did MS research with Dr.&nbsp;Kalita and your name is missing, please email him at <a href=\"mailto:jkalita@uccs.edu\">jkalita@uccs.edu</a>."
     }
   ],
   "members": [
@@ -333,7 +336,8 @@
       "slug": "ali-al-shami",
       "name": "Ali Al Shami",
       "groups": [
-        "phd-grad"
+        "phd-grad",
+        "ms-grad"
       ],
       "bio": [],
       "year": "2026",
@@ -353,13 +357,19 @@
       ],
       "links": {
         "Google Scholar": "https://scholar.google.com/citations?user=Vv1FePkAAAAJ&hl=en"
+      },
+      "by_group": {
+        "ms-grad": {
+          "year": "2022"
+        }
       }
     },
     {
       "slug": "joseph-worsham",
       "name": "Joseph Worsham",
       "groups": [
-        "phd-grad"
+        "phd-grad",
+        "ms-grad"
       ],
       "bio": [],
       "year": "2025",
@@ -370,7 +380,12 @@
       "scholar_names": [
         "J Worsham",
         "JM Worsham"
-      ]
+      ],
+      "by_group": {
+        "ms-grad": {
+          "year": "2018"
+        }
+      }
     },
     {
       "slug": "sanghyun-byun",
@@ -859,7 +874,7 @@
         "ms-grad"
       ],
       "bio": [],
-      "year": "Fall 2014",
+      "year": "2014",
       "openalex_ids": [
         "A5080642627"
       ],
@@ -875,10 +890,11 @@
         "ms-grad"
       ],
       "bio": [],
-      "year": "Summer 2015",
+      "year": "2015",
       "scholar_names": [
         "F Alhubail"
-      ]
+      ],
+      "thesis": "NABII: Network Alignment Based on Interactions Intensity"
     },
     {
       "slug": "michael-bankston",
@@ -887,7 +903,7 @@
         "ms-grad"
       ],
       "bio": [],
-      "year": "Fall 2013",
+      "year": "2013",
       "scholar_names": [
         "M Bankston"
       ],
@@ -912,10 +928,11 @@
         "ms-grad"
       ],
       "bio": [],
-      "year": "2013",
+      "year": "2015",
       "openalex_ids": [
         "A5111952664"
-      ]
+      ],
+      "thesis": "Clustering Twitter Posts"
     },
     {
       "slug": "timothy-porter",
@@ -924,7 +941,8 @@
         "ms-grad"
       ],
       "bio": [],
-      "year": "2013"
+      "year": "2013",
+      "thesis": "Classifying Event Order With Semantic Features"
     },
     {
       "slug": "kevin-mukhar",
@@ -933,7 +951,8 @@
         "ms-grad"
       ],
       "bio": [],
-      "year": "2013"
+      "year": "2013",
+      "thesis": "Using Evolutionary Computing to Develop Game Strategy for a Non-Deterministic Game"
     },
     {
       "slug": "ryan-freckelton",
@@ -956,7 +975,611 @@
       "openalex_ids": [
         "A5046460461"
       ],
-      "thesis": "Automatic Classification of User Interests through Analysis of Microblogging Text"
+      "thesis": "Automatic Microblog Summarization and Classification"
+    },
+    {
+      "slug": "justin-wilmes",
+      "name": "Justin Wilmes",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2025",
+      "thesis": "The Impact of AI and Kalman Filters on Angles-Only Orbit Prediction"
+    },
+    {
+      "slug": "riyam-albazrkan",
+      "name": "Riyam Albazrkan",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2024"
+    },
+    {
+      "slug": "brendan-bena",
+      "name": "Brendan Bena",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2024"
+    },
+    {
+      "slug": "daniel-boxler",
+      "name": "Daniel Boxler",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2020"
+    },
+    {
+      "slug": "shaun-tucker",
+      "name": "Shaun Tucker",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2019"
+    },
+    {
+      "slug": "keith-paulson",
+      "name": "Keith Paulson",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2019"
+    },
+    {
+      "slug": "vinodini-venkataram",
+      "name": "Vinodini Venkataram",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2018"
+    },
+    {
+      "slug": "johnathon-ender",
+      "name": "Johnathon Ender",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2018",
+      "thesis": "Neural Networks for Automatic Polyphonic Piano Music Transcription"
+    },
+    {
+      "slug": "enric-torres",
+      "name": "Enric Torres",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2018",
+      "thesis": "Legitimate User Authentication Based on App Usage Sequences"
+    },
+    {
+      "slug": "jeremy-witmer",
+      "name": "Jeremy Witmer",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2009",
+      "thesis": "Mining Wikipedia for Geospatial Entities and Relationships"
+    },
+    {
+      "slug": "justin-gray",
+      "name": "Justin Gray",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2008",
+      "thesis": "A Framework for Automated Alignment of Ontologies"
+    },
+    {
+      "slug": "padmaja-adipudi",
+      "name": "Padmaja Adipudi",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2007",
+      "thesis": "Accelerating Web Search Result Ranking Using Webgraph"
+    },
+    {
+      "slug": "enoch-leung",
+      "name": "Enoch Leung",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2007",
+      "thesis": "Design and Implementation of a Question-Answering Search Engine Component"
+    },
+    {
+      "slug": "steven-campbell",
+      "name": "Steven Campbell",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2006",
+      "thesis": "A Review and Implementation of Combinatorial Optimization Algorithms Applied to Workforce Scheduling"
+    },
+    {
+      "slug": "ankur-patwa",
+      "name": "Ankur Patwa",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2006",
+      "thesis": "Design and Implementation of a Parallel Crawler"
+    },
+    {
+      "slug": "sonali-patnakar",
+      "name": "Sonali Patnakar",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2006",
+      "thesis": "The Needle Crawler: A Large Crawler of .edu Domains"
+    },
+    {
+      "slug": "jeff-schott",
+      "name": "Jeff Schott",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2006",
+      "thesis": "Economic Analysis through Neuro-Fuzzy Time Series Analysis"
+    },
+    {
+      "slug": "robert-harnish",
+      "name": "Robert Harnish",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2006",
+      "thesis": "Generating Tests for Comprehensive Testing of Graphical User Interfaces"
+    },
+    {
+      "slug": "yi-zhang",
+      "name": "Yi Zhang",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2006",
+      "thesis": "Design and Implementation of a Search Engine with the Cluster Rank Algorithm"
+    },
+    {
+      "slug": "apparao-kodavanti",
+      "name": "Apparao Kodavanti",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2005",
+      "thesis": "Implementation of an Image Search Engine"
+    },
+    {
+      "slug": "sai-nandoor",
+      "name": "Sai Nandoor",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2005",
+      "thesis": "Cocolysis: Stable Coil Based Coiled Coli Protein Database"
+    },
+    {
+      "slug": "jing-yang",
+      "name": "Jing Yang",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2005",
+      "thesis": "CATSSEARCH: A New Search Engine Design for Web Pages in the UCCS Domain"
+    },
+    {
+      "slug": "ramararo-desaraju",
+      "name": "Ramararo Desaraju",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2005",
+      "thesis": "A Parallel Implementation of a Parsimony-Based Method for Phylogenetic Inference"
+    },
+    {
+      "slug": "anilkumar-krishanan",
+      "name": "Anilkumar Krishanan",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2004",
+      "thesis": "Modeling and Simulation of Aspects of the Innate Immune System"
+    },
+    {
+      "slug": "kiran-adimulam",
+      "name": "Kiran Adimulam",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2004",
+      "thesis": "Modeling and Simulation of Aspects the Adaptive Immune System"
+    },
+    {
+      "slug": "aparna-srikantaswami",
+      "name": "Aparna Srikantaswami",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2004",
+      "thesis": "Modeling Amino Acids and Proteins Using an Object-oriented Language for Visualization of Transcription and Translation"
+    },
+    {
+      "slug": "aparna-bellur",
+      "name": "Aparna Bellur",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2004",
+      "thesis": "Software Modeling of the Complement System and Its Role in Immune Response"
+    },
+    {
+      "slug": "peter-vinton",
+      "name": "Peter Vinton",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2004",
+      "thesis": "Information Visualization Engine"
+    },
+    {
+      "slug": "reena-hans",
+      "name": "Reena Hans",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2003",
+      "thesis": "Integrated Modeling and Simulation of Adaptive and Innate Immune Systems"
+    },
+    {
+      "slug": "gomathy-sankara",
+      "name": "Gomathy Sankara",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2003",
+      "thesis": "Modeling and Simulation of Mitotic Cell Division and DNA Replication"
+    },
+    {
+      "slug": "indira-mohanty",
+      "name": "Indira Mohanty",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2003",
+      "thesis": "An Ant Colony Optimization Approach for Optimal Restoration Sequences in Distribution Systems"
+    },
+    {
+      "slug": "joseph-muthu",
+      "name": "Joseph Muthu",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2003",
+      "thesis": "Building a Web Portal Using Support Vector Machines"
+    },
+    {
+      "slug": "cliff-kotnik",
+      "name": "Cliff Kotnik",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2003",
+      "thesis": "Co-evolution of Two Machine Learning Techniques: Particle Swarm Optimization and Backpropagation of Temporal Differences"
+    },
+    {
+      "slug": "david-brinkman",
+      "name": "David Brinkman",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2003",
+      "thesis": "Prediction of Folding, Stability and Structure of Proteins from Amino Acid Sequences"
+    },
+    {
+      "slug": "sridevi-bellary",
+      "name": "Sridevi Bellary",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2002",
+      "thesis": "Evaluating Unsupervised Clustering Algorithm for Gene Array Expression Data Analysis"
+    },
+    {
+      "slug": "brad-cuppy",
+      "name": "Brad Cuppy",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2002",
+      "thesis": "Experiments in Software Watermarking"
+    },
+    {
+      "slug": "hima-somarapu",
+      "name": "Hima Somarapu",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2002",
+      "thesis": "Semi-automatic Extraction of Nested Data from Web Pages"
+    },
+    {
+      "slug": "sudhakar-kasireddy",
+      "name": "Sudhakar Kasireddy",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2002",
+      "thesis": "Web Personalization by Recommendations"
+    },
+    {
+      "slug": "vidya-prabhakaramurthi",
+      "name": "Vidya Prabhakaramurthi",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2001",
+      "thesis": "Experiments in Automatic Text Summarization"
+    },
+    {
+      "slug": "vishnu-priya-devabhaktuni",
+      "name": "Vishnu Priya Devabhaktuni",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2001",
+      "thesis": "A Comparison-Shopping Agent for the World Wide Web"
+    },
+    {
+      "slug": "baba-anem",
+      "name": "Baba Anem",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2001",
+      "thesis": "Integrating an Automated Information Extractor and a System of Cooperative Agents to Build a Comparison Shopping System"
+    },
+    {
+      "slug": "zhicheng-rui",
+      "name": "Zhicheng Rui",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2000",
+      "thesis": "A System of Cooperative Agents for the World Wide Web"
+    },
+    {
+      "slug": "suzanne-conlon",
+      "name": "Suzanne Conlon",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2000",
+      "thesis": "Interactive House: A Home Automation System on the Internet"
+    },
+    {
+      "slug": "xaomei-xun",
+      "name": "Xaomei Xun",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2000",
+      "thesis": "A Document Classifier System Using Boosting of Machine Learning"
+    },
+    {
+      "slug": "richard-pavlik",
+      "name": "Richard Pavlik",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "1999",
+      "thesis": "Application of Machine Learning and Expert System Technology to Football Clock Management"
+    },
+    {
+      "slug": "robin-pearce",
+      "name": "Robin Pearce",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "1999",
+      "thesis": "The Use of Singular Value Decomposition for Information Retrieval"
+    },
+    {
+      "slug": "james-wilson",
+      "name": "James Wilson",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "1997",
+      "thesis": "Natural Language Processing and the Minimalist Program"
+    },
+    {
+      "slug": "wayne-james",
+      "name": "Wayne James",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "1996",
+      "thesis": "Representation of Knowledge about Physical Objects for Natural Language Processing"
+    },
+    {
+      "slug": "paritosh-rohilla",
+      "name": "Paritosh Rohilla",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "1996",
+      "thesis": "Automated Information Extraction from Web Pages for Comparison Shopping Using Interactive Learning Agent"
+    },
+    {
+      "slug": "darren-griffin",
+      "name": "Darren Griffin",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "1996",
+      "thesis": "Articulate Figure Walking"
+    },
+    {
+      "slug": "david-bergacker",
+      "name": "David Bergacker",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "1995",
+      "thesis": "MUCPOP: A Multi-Contributor Universally Quantified Conditional Effect Partial Order Planner"
+    },
+    {
+      "slug": "kevin-sahr",
+      "name": "Kevin Sahr",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "1995",
+      "thesis": "A Distance Constraint Approach to Inverse Kinematics for Positioning Animated Human Agents"
+    },
+    {
+      "slug": "benjamin-nystuen",
+      "name": "Benjamin Nystuen",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "1994",
+      "thesis": "A Corpus-based Statistical Study of Nominal Compounds in an Untagged Text Using a Machine-Readable Dictionary"
+    },
+    {
+      "slug": "john-david-spahn",
+      "name": "John David Spahn",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "1994",
+      "thesis": "Application of Expert System to the Autonomous Control of Fleet Satellite Communications Spacecraft"
+    },
+    {
+      "slug": "william-burch",
+      "name": "William Burch",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "1994",
+      "thesis": "A Simulation of Artificial Life"
+    },
+    {
+      "slug": "karl-heichelheim",
+      "name": "Karl Heichelheim",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "1993",
+      "thesis": "A Lisp-Based System for Knowledge Representation"
+    },
+    {
+      "slug": "robert-monical",
+      "name": "Robert Monical",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "1993",
+      "thesis": "Visual Data Representation for C2 Systems"
+    },
+    {
+      "slug": "william-macholz",
+      "name": "William Macholz",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "1992",
+      "thesis": "A Layered Model of the Human Body for Articulated Future"
+    },
+    {
+      "slug": "eric-mellott",
+      "name": "Eric Mellott",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "1992",
+      "thesis": "Human Computer Interaction in Real-Time Decision Support System"
+    },
+    {
+      "slug": "lisa-jesse",
+      "name": "Lisa Jesse",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "1992",
+      "thesis": "Temporal Transition Models: An Approach to Situation Assessment and Prediction in Intelligence Domains"
+    },
+    {
+      "slug": "frederick-melendez",
+      "name": "Frederick Melendez",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "1991",
+      "thesis": "Semantic Representation of Manner and Locative Adverbs"
     }
   ],
   "hidden_legacy_roster": [
