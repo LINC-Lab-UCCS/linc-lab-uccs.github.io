@@ -1,0 +1,74 @@
+{
+  "_comment": "Hand corrections for the Publications page and member pages. 'update' fixes fields of a paper found automatically (matched by the start of its title, case and punctuation ignored). 'add' lists papers the automatic sources miss. 'hide' removes papers by title. Fields: title (used to find the paper), rename (new title, 'update' only), authors (list of full names), venue, year, date (YYYY-MM or YYYY-MM-DD, for ordering within a year), url, pdf (path from the site root), type (journal, conference, chapter, book, preprint, thesis, patent, editorial).",
+  "update": [
+    {
+      "title": "Automatically constructing Wordnet synsets",
+      "pdf": "papers/CreateWordnets_Lam.pdf",
+      "venue": "Proceedings of ACL 2014, Baltimore, USA"
+    },
+    {
+      "title": "Creating lexical resources for endangered languages",
+      "pdf": "papers/computEL.pdf",
+      "venue": "Proceedings of the ACL 2014 Workshop on the Use of Computational Methods in the Study of Endangered Languages (ComputEL), Baltimore, USA"
+    },
+    {
+      "title": "Creating reverse bilingual dictionaries",
+      "pdf": "papers/Creating-Reverse-Bilingual-Dictionaries_-NAACL2013.pdf",
+      "year": 2013,
+      "venue": "Proceedings of NAACL-HLT 2013, Atlanta, USA, pp. 524–528",
+      "type": "conference",
+      "date": "2013-06"
+    },
+    {
+      "title": "Index-Based Network Aligner of Protein-Protein Interaction Networks",
+      "type": "journal"
+    },
+    {
+      "title": "Fundamentals of Data Science: Theory and Practice",
+      "venue": "Elsevier",
+      "type": "book",
+      "authors": [
+        "Jugal K. Kalita",
+        "Dhruba K. Bhattacharyya",
+        "Swarup Roy"
+      ],
+      "rename": "Fundamentals of Data Science: Theory and Practice"
+    }
+  ],
+  "add": [
+    {
+      "title": "Automatically creating lexical resources",
+      "authors": [
+        "Khang Nhut Lam"
+      ],
+      "venue": "Proceedings of the AAAI Doctoral Consortium, Quebec, Canada",
+      "year": 2014,
+      "pdf": "papers/DC_AAAI_Lam.pdf",
+      "type": "conference"
+    },
+    {
+      "title": "Multi-objective Optimization for Efficient Brahmic Keyboards",
+      "authors": [
+        "Albert Brouillette",
+        "Utpal Sharma",
+        "Jugal Kalita"
+      ],
+      "venue": "Second Workshop on Advances in Text Input Methods (WTIM 2), COLING 2012, Mumbai, India",
+      "year": 2012,
+      "type": "conference"
+    },
+    {
+      "title": "On Perl: Perl for Students and Professionals",
+      "authors": [
+        "Jugal Kalita"
+      ],
+      "venue": "Universal Publishers",
+      "year": 2004,
+      "url": "http://www.upublish.com/books/kalita.htm",
+      "type": "book"
+    }
+  ],
+  "hide": [
+    "Graph representation learning in biological network"
+  ]
+}

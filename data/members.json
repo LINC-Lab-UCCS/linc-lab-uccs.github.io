@@ -1,0 +1,970 @@
+{
+  "_comment": "Source of truth for the People page and the pages in people/. Edit this file, then run: python3 tools/build.py  (add --fetch to refresh publications). Fields: openalex_ids/aliases match a member on OpenAlex records; scholar_names (e.g. \"S Khapre\") match the abbreviated author lists on Dr. Kalita's Google Scholar profile; scholar_id is the member's own Scholar profile id (the user= part of the URL).. 'openalex_ids' / 'aliases' are used to find each member's papers among the faculty's OpenAlex records. bio: list of paragraphs for the About section (HTML allowed); leave [] to show an empty About section. Lists are alphabetical by surname; set \"sort_name\" (e.g. \"Al Shami, Ali\") if the guess from the name is wrong.",
+  "faculty_openalex_ids": [
+    "A5049180880",
+    "A5150807679",
+    "A5024624881"
+  ],
+  "groups": [
+    {
+      "id": "faculty",
+      "label": "LINC Lab PI"
+    },
+    {
+      "id": "phd",
+      "label": "Current PhD Students",
+      "role": "PhD student"
+    },
+    {
+      "id": "ms",
+      "label": "Current Master's Students",
+      "role": "Master's student"
+    },
+    {
+      "id": "phd-grad",
+      "label": "Graduated PhD Students",
+      "role": "PhD graduate"
+    },
+    {
+      "id": "ms-grad",
+      "label": "Graduated MS Students",
+      "role": "MS graduate"
+    }
+  ],
+  "members": [
+    {
+      "slug": "jugal-kalita",
+      "name": "Jugal Kalita",
+      "honorific": "Dr.",
+      "groups": [
+        "faculty"
+      ],
+      "title": "Professor, Computer Science",
+      "affiliation": "Department of Computer Science, College of Engineering and Applied Science, UCCS",
+      "email": "jkalita@uccs.edu",
+      "office": "Osborne A 352 (inside A 340)",
+      "phone": "719-255-3432",
+      "links": {
+        "Faculty page": "https://faculty.uccs.edu/jkalita/",
+        "Google Scholar": "https://scholar.google.com/citations?user=dXITneMAAAAJ&hl=en",
+        "ORCID": "https://orcid.org/0000-0002-8765-7018"
+      },
+      "scholar_id": "dXITneMAAAAJ",
+      "openalex_ids": [
+        "A5049180880",
+        "A5150807679",
+        "A5024624881"
+      ],
+      "bio": [
+        "Dr. Kalita received his Bachelor of Technology degree from the Indian Institute of Technology in Kharagpur, India, his Master of Science degree from the University of Saskatchewan, Canada, and a Master of Science and PhD from the University of Pennsylvania. He has taught 20+ different classes during his career at UCCS."
+      ],
+      "interests": [
+        [
+          "Artificial Intelligence",
+          "LLM-based multi-agent systems, natural language processing (his primary area of research), and machine learning, including deep learning."
+        ],
+        [
+          "Machine Learning",
+          "Incremental and life-long learning, neural architecture search, multi-modal learning, multi-task learning, and reinforcement learning."
+        ],
+        [
+          "Computer Security",
+          "Applications of AI and machine learning to computer security, such as intrusion detection, with a major NLP, deep learning, LLM and agentic-systems component."
+        ]
+      ],
+      "positions": [
+        "Editor-in-Chief, Language Technology (MDPI), 2026&ndash;",
+        "Associate Editor, Journal of AI-Augmented Research, 2026&ndash;",
+        "Vice President, Assam Society of America Foundation, 2026&ndash;",
+        "Acting Associate Dean, Research and Graduate Studies, College of Engineering and Applied Science, UCCS, 2024&ndash;2025",
+        "Chair, Computer Science, UCCS, 2017&ndash;2025"
+      ],
+      "books": [
+        "<em>Data Mining: Theory and Practice</em>, J. Kalita, D. Bhattacharyya and S. Roy. Elsevier, 2023.",
+        "<em>Machine Learning: Theory and Practice</em>, J. Kalita. Routledge, 2023.",
+        "<em>Gene Expression Data Analysis: A Statistical and Machine Learning Perspective</em>, P. Barah, D. K. Bhattacharyya and J. K. Kalita. Chapman and Hall/CRC, 2021.",
+        "<em>Network Traffic Anomaly Detection and Prevention</em>, M. Bhuyan, D. Bhattacharyya and J. Kalita. Springer, 2017.",
+        "<em>DDoS Attacks: Evolution, Detection, Prevention, Reaction, and Tolerance</em>, D. Bhattacharyya and J. Kalita. CRC Press, 2016.",
+        "<em>Network Anomaly Detection: A Machine Learning Perspective</em>, D. Bhattacharyya and J. Kalita. CRC Press, 2013.",
+        "<em>On Perl: Perl for Students and Professionals</em>, J. Kalita. Universal Press, 2004."
+      ],
+      "awards": [
+        "Research Mentor of the Year, UCCS, 2023",
+        "Student Choice Award: The Professor Who Taught Me Most, Department of Computer Science, UCCS, 2017, 2021 and 2026",
+        "Chancellor&rsquo;s Award, UCCS, 2011",
+        "Researcher of the Year, College of Engineering and Applied Science, UCCS, 2011",
+        "Teacher of the Year, College of Engineering and Applied Science, UCCS, 2001"
+      ],
+      "scholar_names": [
+        "J Kalita",
+        "JK Kalita"
+      ],
+      "aliases": [
+        "Jugal K. Kalita",
+        "Jugal Kumar Kalita",
+        "Jugal Kalita",
+        "Jugal K Kalita"
+      ]
+    },
+    {
+      "slug": "abin-acharya",
+      "name": "Abin Acharya",
+      "groups": [
+        "phd"
+      ],
+      "bio": [],
+      "openalex_ids": [
+        "A5148355339"
+      ],
+      "scholar_names": [
+        "A Acharya"
+      ]
+    },
+    {
+      "slug": "asser-moustafa",
+      "name": "Asser Moustafa",
+      "groups": [
+        "phd"
+      ],
+      "bio": [],
+      "openalex_ids": [
+        "A5136655156"
+      ],
+      "scholar_names": [
+        "A Moustafa"
+      ]
+    },
+    {
+      "slug": "john-bako",
+      "name": "John Bako",
+      "groups": [
+        "phd"
+      ],
+      "bio": [],
+      "openalex_ids": [
+        "A5136131554"
+      ],
+      "scholar_names": [
+        "J Bako"
+      ]
+    },
+    {
+      "slug": "targol-bakhtiarvand",
+      "name": "Targol Bakhtiarvand",
+      "groups": [
+        "phd"
+      ],
+      "bio": [],
+      "openalex_ids": [
+        "A5143591186"
+      ],
+      "scholar_names": [
+        "T Bakhtiarvand"
+      ]
+    },
+    {
+      "slug": "carlos-gutierrez",
+      "name": "Carlos Gutierrez",
+      "groups": [
+        "phd"
+      ],
+      "bio": [],
+      "scholar_names": [
+        "C Gutierrez"
+      ]
+    },
+    {
+      "slug": "samer-iskander",
+      "name": "Samer Iskander",
+      "groups": [
+        "phd"
+      ],
+      "bio": [],
+      "scholar_names": [
+        "S Iskander"
+      ]
+    },
+    {
+      "slug": "smita-khapre",
+      "name": "Smita Khapre",
+      "groups": [
+        "phd"
+      ],
+      "bio": [],
+      "openalex_ids": [
+        "A5135997241"
+      ],
+      "scholar_names": [
+        "S Khapre"
+      ],
+      "scholar_id": "2rdFXWEAAAAJ",
+      "links": {
+        "Google Scholar": "https://scholar.google.com/citations?user=2rdFXWEAAAAJ&hl=en"
+      }
+    },
+    {
+      "slug": "hemant-khatiwada",
+      "name": "Hemant Khatiwada",
+      "groups": [
+        "phd"
+      ],
+      "bio": [],
+      "openalex_ids": [
+        "A5167197194"
+      ],
+      "scholar_names": [
+        "H Khatiwada"
+      ]
+    },
+    {
+      "slug": "zainab-olalekan",
+      "name": "Zainab Olalekan",
+      "groups": [
+        "phd"
+      ],
+      "bio": [],
+      "openalex_ids": [
+        "A5093131873"
+      ],
+      "aliases": [
+        "Zainab Olalekan",
+        "Zaynab Olalekan"
+      ],
+      "scholar_names": [
+        "Z Olalekan"
+      ]
+    },
+    {
+      "slug": "ntumpha-mwanza",
+      "name": "Ntumpha Mwanza",
+      "groups": [
+        "phd"
+      ],
+      "bio": [],
+      "openalex_ids": [
+        "A5164444678"
+      ],
+      "aliases": [
+        "Ntumpha Patrick Mwanza"
+      ],
+      "scholar_names": [
+        "NP Mwanza",
+        "N Mwanza"
+      ]
+    },
+    {
+      "slug": "hassan-shakil",
+      "name": "Hassan Shakil",
+      "groups": [
+        "phd"
+      ],
+      "bio": [],
+      "openalex_ids": [
+        "A5097357233"
+      ],
+      "scholar_names": [
+        "H Shakil"
+      ],
+      "scholar_id": "OD3qwg0AAAAJ",
+      "links": {
+        "Google Scholar": "https://scholar.google.com/citations?user=OD3qwg0AAAAJ&hl=en"
+      }
+    },
+    {
+      "slug": "himon-thakur",
+      "name": "Himon Thakur",
+      "groups": [
+        "phd"
+      ],
+      "bio": [],
+      "openalex_ids": [
+        "A5021950977"
+      ],
+      "scholar_names": [
+        "H Thakur"
+      ]
+    },
+    {
+      "slug": "carlos-torres",
+      "name": "Carlos Torres",
+      "groups": [
+        "phd"
+      ],
+      "bio": []
+    },
+    {
+      "slug": "joseph-woods",
+      "name": "Joseph Woods",
+      "groups": [
+        "phd"
+      ],
+      "bio": [],
+      "scholar_names": [
+        "J Woods",
+        "J Wood"
+      ],
+      "scholar_id": "MizVtC4AAAAJ",
+      "links": {
+        "Google Scholar": "https://scholar.google.com/citations?user=MizVtC4AAAAJ&hl=en"
+      }
+    },
+    {
+      "slug": "melkamu-abay-mersha",
+      "name": "Melkamu Abay Mersha",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2026",
+      "thesis": "Explainability in Transformer Language Models",
+      "openalex_ids": [
+        "A5093470856"
+      ],
+      "scholar_names": [
+        "MA Mersha",
+        "M Abay Mersha",
+        "M Mersha"
+      ],
+      "links": {
+        "Google Scholar": "https://scholar.google.com/citations?user=uJIfBmYAAAAJ&hl=en"
+      }
+    },
+    {
+      "slug": "ali-al-shami",
+      "name": "Ali Al Shami",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2026",
+      "thesis": "Addressing Essential Safety Challenges in Perception and Prediction for Better Decision Making in Autonomous Driving",
+      "openalex_ids": [
+        "A5084878664"
+      ],
+      "aliases": [
+        "Ali K. AlShami",
+        "Ali AlShami"
+      ],
+      "scholar_names": [
+        "AK AlShami",
+        "AK Alshami",
+        "A AlShami",
+        "A Alshami"
+      ],
+      "links": {
+        "Google Scholar": "https://scholar.google.com/citations?user=Vv1FePkAAAAJ&hl=en"
+      }
+    },
+    {
+      "slug": "joseph-worsham",
+      "name": "Joseph Worsham",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2025",
+      "thesis": "New Methods and Analyses of Scientific Machine Learning Approaches for Differential Equations and Boundary Value Problems",
+      "openalex_ids": [
+        "A5069185153"
+      ],
+      "scholar_names": [
+        "J Worsham",
+        "JM Worsham"
+      ]
+    },
+    {
+      "slug": "sanghyun-byun",
+      "name": "SangHyun Byun",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2025",
+      "thesis": "Internet of Vehicle (IoV) Security for Federated Machine Learning",
+      "openalex_ids": [
+        "A5002421488",
+        "A5092365928"
+      ],
+      "scholar_names": [
+        "S Byun",
+        "SH Byun"
+      ],
+      "links": {
+        "Google Scholar": "https://scholar.google.com/citations?user=R_DbOOcAAAAJ&hl=en"
+      }
+    },
+    {
+      "slug": "upasana-sarmah",
+      "name": "Upasana Sarmah",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2024",
+      "thesis": "Detection of Web-based Attacks using Machine Learning Techniques",
+      "openalex_ids": [
+        "A5015458807"
+      ],
+      "scholar_names": [
+        "U Sarmah"
+      ],
+      "institution": "Tezpur University, Assam, India",
+      "co_advisor": "Dr. Dhruba Bhattacharyya"
+    },
+    {
+      "slug": "manaswita-saikia",
+      "name": "Manaswita Saikia",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2024",
+      "thesis": "Detection of Web-based Attacks on Machine Learning Techniques",
+      "openalex_ids": [
+        "A5056661945"
+      ],
+      "scholar_names": [
+        "M Saikia"
+      ],
+      "institution": "Tezpur University, Assam, India",
+      "co_advisor": "Dr. Dhruba Bhattacharyya"
+    },
+    {
+      "slug": "parthajit-borah",
+      "name": "Parthajit Borah",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2024",
+      "thesis": "Detection of Malware and Malware Based Attacks",
+      "openalex_ids": [
+        "A5037730921"
+      ],
+      "scholar_names": [
+        "P Borah"
+      ],
+      "institution": "Tezpur University, Assam, India",
+      "co_advisor": "Dr. Dhruba Bhattacharyya"
+    },
+    {
+      "slug": "justin-leo",
+      "name": "Justin Leo",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2024",
+      "thesis": "Advancing Class Incremental Learning for Autonomous Deep Neural Networks",
+      "openalex_ids": [
+        "A5071022087"
+      ],
+      "scholar_names": [
+        "J Leo"
+      ]
+    },
+    {
+      "slug": "ahmed-bensaoud",
+      "name": "Ahmed Bensaoud",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2023",
+      "thesis": "Malware Detection Using Deep Learning Techniques",
+      "openalex_ids": [
+        "A5058842113"
+      ],
+      "scholar_names": [
+        "A Bensaoud"
+      ],
+      "links": {
+        "Google Scholar": "https://scholar.google.com/citations?user=bkRgTyYAAAAJ&hl=en"
+      }
+    },
+    {
+      "slug": "upasana-saikia",
+      "name": "Upasana Saikia",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2023",
+      "thesis": "Biomarker Identification for Critical Diseases Using Machine Learning Techniques",
+      "institution": "Tezpur University, Assam, India",
+      "co_advisor": "Dr. Dhruba Bhattacharyya"
+    },
+    {
+      "slug": "hussain-ahmed-chowdhury",
+      "name": "Hussain Ahmed Chowdhury",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2022",
+      "thesis": "Clustering Methods for Count Data to Expedite the Automation of Biomarkers Identification",
+      "openalex_ids": [
+        "A5046805716"
+      ],
+      "scholar_names": [
+        "HA Chowdhury"
+      ],
+      "links": {
+        "Google Scholar": "https://scholar.google.com/citations?user=YyAnjrEAAAAJ&hl=en"
+      },
+      "institution": "Tezpur University, Assam, India",
+      "co_advisor": "Dr. Dhruba Bhattacharyya"
+    },
+    {
+      "slug": "zanyar-zohourianshahzadi",
+      "name": "Zanyar Zohourianshahzadi",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2022",
+      "thesis": "Improving Neural Attention for Image Captioning",
+      "openalex_ids": [
+        "A5067539237"
+      ],
+      "scholar_names": [
+        "Z Zohourianshahzadi"
+      ]
+    },
+    {
+      "slug": "basemah-alshemali",
+      "name": "Basemah Alshemali",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2022",
+      "thesis": "Adversarial Attacks and Defenses in Text Classification",
+      "openalex_ids": [
+        "A5024316694"
+      ],
+      "scholar_names": [
+        "B Alshemali"
+      ],
+      "links": {
+        "Google Scholar": "https://scholar.google.com/citations?user=1DXukOEAAAAJ&hl=en"
+      }
+    },
+    {
+      "slug": "tulika-kakati",
+      "name": "Tulika Kakati",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2021",
+      "thesis": "Identification of Disease Biomarkers from Gene Expression Data using Machine Learning",
+      "openalex_ids": [
+        "A5069645977"
+      ],
+      "scholar_names": [
+        "T Kakati"
+      ],
+      "links": {
+        "Google Scholar": "https://scholar.google.com/citations?user=5H5Cje4AAAAJ&hl=en"
+      },
+      "institution": "Tezpur University, Assam, India",
+      "co_advisor": "Dr. Dhruba Bhattacharyya"
+    },
+    {
+      "slug": "ali-alkhatlan",
+      "name": "Ali Alkhatlan",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2019",
+      "thesis": "Towards A Robust Understanding of Arabic Word Sense",
+      "openalex_ids": [
+        "A5108725828"
+      ],
+      "scholar_names": [
+        "A Alkhatlan"
+      ]
+    },
+    {
+      "slug": "abdulaziz-alzubaidi",
+      "name": "Abdulaziz Alzubaidi",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2017",
+      "thesis": "Mobile Authentication Using User Behavior",
+      "openalex_ids": [
+        "A5011027329"
+      ],
+      "aliases": [
+        "Abdulaziz A. Alzubaidi"
+      ],
+      "scholar_names": [
+        "A Alzubaidi"
+      ]
+    },
+    {
+      "slug": "abdullah-sheneamer",
+      "name": "Abdullah Sheneamer",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2017",
+      "thesis": "Detection and Analysis of Software Clones",
+      "openalex_ids": [
+        "A5112545506"
+      ],
+      "aliases": [
+        "Abdullah M. Sheneamer"
+      ],
+      "scholar_names": [
+        "A Sheneamer"
+      ],
+      "links": {
+        "Google Scholar": "https://scholar.google.com/citations?user=frMyDoAAAAAJ&hl=en"
+      }
+    },
+    {
+      "slug": "ahed-elmsallati",
+      "name": "Ahed Elmsallati",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2017",
+      "thesis": "Enhancing and Evaluating Global Pairwise Alignment of Protein-Protein Networks",
+      "openalex_ids": [
+        "A5080365501"
+      ],
+      "scholar_names": [
+        "A Elmsallati"
+      ],
+      "note": "Co-designer of <a href=\"../ibnal.html\">IBNAL</a>, the index-based network aligner for protein-protein interaction networks."
+    },
+    {
+      "slug": "tri-doan",
+      "name": "Tri Doan",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2017",
+      "thesis": "Ensemble Learning for Multiple Data Mining Problems",
+      "openalex_ids": [
+        "A5005836267"
+      ],
+      "scholar_names": [
+        "T Doan"
+      ]
+    },
+    {
+      "slug": "nazrul-hoque",
+      "name": "Nazrul Hoque",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2017",
+      "thesis": "DDoS Attack Detection Using Data Mining Techniques",
+      "openalex_ids": [
+        "A5019552996"
+      ],
+      "scholar_names": [
+        "N Hoque"
+      ],
+      "links": {
+        "Google Scholar": "https://scholar.google.com/citations?user=14NT2vAAAAAJ&hl=en"
+      },
+      "institution": "Tezpur University, Assam, India",
+      "co_advisor": "Dr. Dhruba Bhattacharyya"
+    },
+    {
+      "slug": "feras-al-tarouti",
+      "name": "Feras Al Tarouti",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2016",
+      "thesis": "LexBank: A Multilingual Lexical Resource for Low-Resource Languages",
+      "openalex_ids": [
+        "A5020812783"
+      ],
+      "aliases": [
+        "Feras Al Tarouti",
+        "Feras Altarouti",
+        "Feras Al-Tarouti"
+      ],
+      "scholar_names": [
+        "FA Tarouti",
+        "F Al Tarouti",
+        "F Tarouti"
+      ],
+      "links": {
+        "Google Scholar": "https://scholar.google.com/citations?user=p536bOcAAAAJ&hl=en"
+      }
+    },
+    {
+      "slug": "padmaja-sharma",
+      "name": "Padmaja Sharma",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2016",
+      "thesis": "Named Entity Recognition for a Resource Poor Indo-Aryan Language",
+      "openalex_ids": [
+        "A5100969219"
+      ],
+      "institution": "Tezpur University, Assam, India",
+      "co_advisor": "Dr. Utpal Sharma"
+    },
+    {
+      "slug": "khang-nhut-lam",
+      "name": "Khang Nhut Lam",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2015",
+      "thesis": "Creating Lexical Resources for Low-Resource and Endangered Languages",
+      "openalex_ids": [
+        "A5076574254"
+      ],
+      "aliases": [
+        "Khang Nhut Lam",
+        "Khang Nhứt Lâm",
+        "Nhut Khang Lam",
+        "Khang N. Lam"
+      ],
+      "scholar_names": [
+        "KN Lam",
+        "K Lam",
+        "NK Lam"
+      ],
+      "links": {
+        "Google Scholar": "https://scholar.google.com/citations?user=hOVZ4LsAAAAJ&hl=en"
+      }
+    },
+    {
+      "slug": "navanath-saharia",
+      "name": "Navanath Saharia",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2014",
+      "thesis": "Computational Morphology and Syntax for a Resource-Poor Inflectional Language",
+      "openalex_ids": [
+        "A5079799201"
+      ],
+      "scholar_names": [
+        "N Saharia"
+      ],
+      "institution": "Tezpur University, Assam, India",
+      "co_advisor": "Dr. Utpal Sharma"
+    },
+    {
+      "slug": "swarup-roy",
+      "name": "Swarup Roy",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2012",
+      "thesis": "Gene Expression Mining Using Clustering and Association Mining Techniques",
+      "openalex_ids": [
+        "A5010413185",
+        "A5083300905"
+      ],
+      "scholar_names": [
+        "S Roy"
+      ],
+      "links": {
+        "Google Scholar": "https://scholar.google.com/citations?user=KE7kQCMAAAAJ&hl=en"
+      },
+      "institution": "Tezpur University, Assam, India",
+      "co_advisor": "Dr. Dhruba Bhattacharyya"
+    },
+    {
+      "slug": "rosy-das",
+      "name": "Rosy Das",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2010",
+      "thesis": "Coherent Gene Expression Pattern Finding Using Clustering Approaches",
+      "openalex_ids": [
+        "A5108093143"
+      ],
+      "institution": "Tezpur University, Assam, India",
+      "co_advisor": "Dr. Dhruba Bhattacharyya"
+    },
+    {
+      "slug": "suzette-stoutenburg",
+      "name": "Suzette Stoutenburg",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2009",
+      "thesis": "Advancing Ontology Alignment: New Methods for Biological Ontology Alignment"
+    },
+    {
+      "slug": "utpal-sharma",
+      "name": "Utpal Sharma",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2006",
+      "thesis": "Unsupervised Learning of Morphology of a Highly Inflectional Language",
+      "openalex_ids": [
+        "A5109343788"
+      ],
+      "scholar_names": [
+        "U Sharma"
+      ],
+      "links": {
+        "Google Scholar": "https://scholar.google.com/citations?user=bfvl6Q8AAAAJ&hl=en"
+      },
+      "institution": "Tezpur University, Assam, India",
+      "co_advisor": "Dr. Rajib Das"
+    },
+    {
+      "slug": "lori-delooze",
+      "name": "Lori DeLooze",
+      "groups": [
+        "phd-grad"
+      ],
+      "bio": [],
+      "year": "2005",
+      "thesis": "Applying Soft Computing Techniques to Intrusion Detection",
+      "openalex_ids": [
+        "A5002402803"
+      ],
+      "aliases": [
+        "Lori L. DeLooze"
+      ]
+    },
+    {
+      "slug": "connor-clark",
+      "name": "Connor Clark",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "Fall 2014",
+      "openalex_ids": [
+        "A5080642627"
+      ],
+      "scholar_names": [
+        "C Clark"
+      ],
+      "thesis": "Multiobjective Optimization for the Alignment of Protein Networks"
+    },
+    {
+      "slug": "fadilah-alhubail",
+      "name": "Fadilah Alhubail",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "Summer 2015",
+      "scholar_names": [
+        "F Alhubail"
+      ]
+    },
+    {
+      "slug": "michael-bankston",
+      "name": "Michael Bankston",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "Fall 2013",
+      "scholar_names": [
+        "M Bankston"
+      ],
+      "thesis": "Gene Co-expression Networks Across Many Microarrays"
+    },
+    {
+      "slug": "tim-flink",
+      "name": "Tim Flink",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2013",
+      "aliases": [
+        "Timothy Flink"
+      ]
+    },
+    {
+      "slug": "andrew-bates",
+      "name": "Andrew Bates",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2013",
+      "openalex_ids": [
+        "A5111952664"
+      ]
+    },
+    {
+      "slug": "timothy-porter",
+      "name": "Timothy Porter",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2013"
+    },
+    {
+      "slug": "kevin-mukhar",
+      "name": "Kevin Mukhar",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2013"
+    },
+    {
+      "slug": "ryan-freckelton",
+      "name": "Ryan Freckelton",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2013",
+      "thesis": "Scaling Ontology Alignment"
+    },
+    {
+      "slug": "beaux-sharifi",
+      "name": "Beaux Sharifi",
+      "groups": [
+        "ms-grad"
+      ],
+      "bio": [],
+      "year": "2010",
+      "openalex_ids": [
+        "A5046460461"
+      ],
+      "thesis": "Automatic Classification of User Interests through Analysis of Microblogging Text"
+    }
+  ],
+  "hidden_legacy_roster": [
+    "<li>Denning, Scott. 2016 (expected)</li>",
+    "<li>Turner, George. 2013 (expected)</li>",
+    "<li>Patil, Saroj. 2013.</li>",
+    "<li>Nguyen, Hoang Tony. 2013.</li>",
+    "<li>Hausman, Michael. 2011.</li>",
+    "<li>Zabiollah Hosseinpourfard (Master's student; not on the legacy People page as of 2026-12-08)</li>"
+  ]
+}
