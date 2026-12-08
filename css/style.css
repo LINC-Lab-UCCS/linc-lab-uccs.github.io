@@ -1,0 +1,112 @@
+/* LINC Lab — simple site stylesheet */
+
+:root {
+  --gold: #cfb87c;
+  --gold-dark: #8a6d1f;
+  --ink: #1f1f1f;
+  --muted: #5a5a5a;
+  --line: #e3e3e3;
+  --bg: #ffffff;
+  --bg-soft: #f7f6f2;
+  --max: 920px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a { color: var(--gold-dark); text-decoration: underline; text-underline-offset: 2px; }
+a:hover, a:focus { color: var(--ink); }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+
+/* Header */
+.site-header {
+  background: #000;
+  color: #fff;
+  border-bottom: 4px solid var(--gold);
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.brand { color: #fff; text-decoration: none; line-height: 1.2; }
+.brand:hover, .brand:focus { color: var(--gold); }
+.brand-name { display: block; font-size: 1.6rem; font-weight: 700; letter-spacing: 0.02em; }
+.brand-sub { display: block; font-size: 0.9rem; color: var(--gold); }
+
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.site-nav a { color: #fff; text-decoration: none; font-weight: 600; padding: 0.25rem 0; border-bottom: 2px solid transparent; }
+.site-nav a:hover, .site-nav a:focus { color: var(--gold); }
+.site-nav a[aria-current="page"] { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* Main */
+main { flex: 1; padding: 2.5rem 0 3rem; }
+
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 2rem; margin: 0 0 1.25rem; }
+h2 { font-size: 1.4rem; margin: 2.25rem 0 0.75rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
+
+.tagline { font-style: italic; color: var(--muted); margin-top: -0.75rem; }
+
+ol, ul { padding-left: 1.5rem; }
+li { margin: 0.3rem 0; }
+
+.breadcrumb { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.5rem; }
+
+.note { color: var(--muted); }
+
+pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+pre {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+p code, li code { background: var(--bg-soft); padding: 0.05em 0.3em; border-radius: 3px; }
+
+.disclaimer { font-size: 0.85rem; color: var(--muted); }
+
+/* Footer */
+.site-footer {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+.site-footer address { font-style: normal; }
+.site-footer p { margin: 0; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.65rem; }
+  main { padding-top: 1.75rem; }
+}

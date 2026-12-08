@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IBNAL | LINC Lab</title>
+  <meta name="description" content="LINC Lab (Language Information and Computation) at the University of Colorado Colorado Springs.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-name">LINC Lab</span>
+        <span class="brand-sub">Language Information and Computation &middot; UCCS</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="people.html">People</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <p class="breadcrumb"><a href="projects.html">Projects</a> &rsaquo; <a href="ppi-network-alignment.html">PPI Network Alignment</a> &rsaquo; IBNAL</p>
+      <h1>IBNAL: Index-Based global Network ALignment using node&rsquo;s clique degree signature</h1>
+      <p>This work is designed and implemented at the <a href="index.html">LINC Lab</a>.</p>
+
+      <h2>1. Specifications and Requirements</h2>
+
+      <h3>1.1 About IBNAL</h3>
+      <p>Network Alignment over graph-structured data has received considerable attention in many recent applications. Global network alignment tries to uniquely find the best mapping for a node in one network to only one node in another network. The mapping is performed according to some matching criteria that depend on the nature of data. In molecular biology, functional orthologs, protein complexes and evolutionary conserved pathways are some examples of information uncovered by global network alignment. Current techniques for global network alignment suffer from several drawbacks, e.g., poor performance and high memory requirements. We address these problems by proposing IBNAL, Indexes-Based Network ALigner, for better alignment quality and faster results. To accelerate the alignment step, IBNAL makes use of a novel clique-based index and is able to align large networks in seconds. IBNAL produces a higher topological quality alignment and comparable biological match in alignment relative to other state-of-the-art aligners even though topological fit is mainly used to match nodes. IBNAL&rsquo;s results confirm and give another demonstration that homology information is more likely to be encoded in network topology more than sequence information.</p>
+
+      <h3>1.2 Implementation Requirements and Specifications</h3>
+      <p>IBNAL is implemented in Java. This version of IBNAL runs on Linux, Mac OS X, and Windows. Please contact <a href="mailto:jkalita@uccs.edu">Jugal Kalita</a> for the .zip file. Before IBNAL runs, Java has to be installed on your system. Java is provided, and can be downloaded, by <a href="https://java.com/en/download/"><strong>Oracle</strong></a> for most operating systems, so the aligner is ready to run immediately after downloading Java, though instructions are also provided to run both stages of IBNAL here and in the README.TXT file provided.</p>
+
+      <h3>1.3 Package Contents</h3>
+      <p>The IBNAL package contains only one .zip file. After extracting the .zip file, the files listed below are shown:</p>
+      <ol>
+        <li><code>IBNALbuildIndex.jar</code></li>
+        <li><code>IBNALextractAlignment.jar</code></li>
+        <li><code>lib</code> &mdash; library folder containing jgrapht, required to run IBNAL.</li>
+        <li><code>README.TXT</code> &mdash; readme file that contains instructions on how to run IBNAL.</li>
+        <li><code>PPI1.net</code> &mdash; the first sample network file.</li>
+        <li><code>PPI2.net</code> &mdash; the second sample network file.</li>
+        <li><code>PPI1.annos</code> &mdash; the first sample annotations file.</li>
+        <li><code>PPI2.annos</code> &mdash; the second sample annotations file.</li>
+      </ol>
+
+      <p>Please note that our program accepts the input formats that most existing aligners use, as well. There are two forms of input: the networks and GO annotations.</p>
+
+      <p><strong>Network data format</strong><br>
+      Networks are input as plain text files as a list of edges. Each line of the text file contains one edge, which is denoted by two node names separated by whitespace. Node names can be any string. For example:</p>
+<pre>dm1275 dm2243
+dm12045 dm4232
+dm1951 dm9060
+dm11539 dm157
+dm12381 dm2135
+dm3616 dm5529</pre>
+      <p>To make it easier for users, two small example networks are included with our implementation as <code>PPI1.net</code> and <code>PPI2.net</code>. The file extension &lsquo;.net&rsquo; is not optional, as it is commonly used in network alignment programs.</p>
+
+      <p><strong>GO annotations</strong><br>
+      One plain text GO annotation file is needed per network. Each line of such a file starts with the name of a node, followed by the GO terms associated with that node. Each of these elements is separated by whitespace. For example:</p>
+<pre>dm1 7424 51539 40005 4519 7475 8362 46331 5509 4867 5578
+dm10 7422 7379 5634 16055 8586 166 6355 35321 7173 48106 3676 7411 7403 8347 7400
+dm100 51925 8332 16021 5262
+dm10001 46331 5635
+dm10002 7052 5875</pre>
+      <p>Also, to make it easier for users, two examples, corresponding to our two example networks, are included in our implementation package as <code>PPI1.annos</code> and <code>PPI2.annos</code>.</p>
+
+      <p>The IBNAL package takes up 3 to 4&nbsp;MB of disk space and about 5&nbsp;MB of disk space after extraction. Of course, more space will be needed to store index files and the resulting alignments.</p>
+
+      <h2>2. Using IBNAL</h2>
+
+      <h3>2.1 Building Indices</h3>
+      <p>First, the user needs to build the index files using the first jar file before being able to extract the alignment. To run the jar file from the command line, go to the IBNAL folder and type:</p>
+<pre>java -jar "IBNALindexBuild.jar" networkfilename</pre>
+      <p>The parameter <code>networkfilename</code> is required to build the index files. The network filename has to have the extension &ldquo;.net&rdquo;, but when you type it on the command line please do not use the extension.</p>
+
+      <p><strong>Example:</strong> if your network file name is &ldquo;dmela.net&rdquo; and you are in the stage of building indexes for this network, then type the following on the command line:</p>
+<pre>java -jar "IBNALindexBuild.jar" dmela</pre>
+      <p>The output of this stage is three different files:</p>
+      <ol>
+        <li><strong>dmela.clq</strong> &mdash; contains all cliques up to size 11 extracted from the PPI network.</li>
+        <li><strong>dmela.idx</strong> &mdash; contains the clique-degree signature of all subordinate nodes.</li>
+        <li><strong>SOdmela.idx</strong> &mdash; contains all clique numbers that a subordinate node touches.</li>
+      </ol>
+      <p>The format of the output files is shown <a href="#output-format">below</a>.</p>
+
+      <h3>2.2 Extracting the Alignment</h3>
+      <p>A user needs to build indices for at least two networks before going to the next step, which is extracting the alignment. To extract the alignment, run the second .jar file with the following parameters on the command line:</p>
+<pre>java -jar "IBNALextractAlignment.jar" networkfilename1 networkfilename2 annotationfile1 annotationfile2 -type</pre>
+      <p>where <code>networkfilename1</code> and <code>networkfilename2</code> are the two networks to be aligned. The format of both files is stated above. <code>annotationfile1</code> and <code>annotationfile2</code> are the GO annotation files for the networks to be aligned; the format of the annotation file is also stated above.</p>
+      <p>The purpose of the parameter <strong>-type</strong> is to state whether the networks being aligned are real or synthetic data. Type has to be <strong>-r</strong> for real data or <strong>-s</strong> for synthetic data (<a href="http://www.ece.tamu.edu/~bjyoon/NAPAbench/">NAPAbench</a>).</p>
+
+      <p><strong>Examples:</strong> to align the real networks provided in this package, type on the command line:</p>
+<pre>java -jar "IBNALextractAlignment.jar" PPI1 PPI2 PPI1.annos PPI2.annos -r</pre>
+      <p>To align any family suite from the NAPAbench dataset, type the following command:</p>
+<pre>java -jar "IBNALextractAlignment.jar" A B A.fo B.fo -s</pre>
+
+      <p><strong>Important notes:</strong></p>
+      <ul>
+        <li>It is the responsibility of the user to figure out which network has the minimum number of subordinate nodes. The first network to be aligned has to have fewer subordinate nodes than the second network. An appropriate message will appear to the user in such cases.</li>
+        <li>For IBNAL to work properly and give results, it is important that the annotation files contain the right GO terms for the proteins that appear in the network files.</li>
+      </ul>
+
+      <h2 id="output-format">3. Output Format</h2>
+      <p>Here are samples of files created using <code>IBNALindexBuild.jar</code>:</p>
+
+      <p><strong>dmela.clq</strong></p>
+<pre>1 4 dm2614 dm2243 dm5221 dm3616
+2 4 dm7161 dm6886 dm2243 dm3616
+3 4 dm2868 dm2243 dm5221 dm3616
+4 3 dm6355 dm2243 dm3616
+5 3 dm2614 dm10727 dm2243</pre>
+      <p>The first column is a clique number, the second is the size of the clique extracted, followed by the sequence of clique nodes (its length is the size of the clique).</p>
+
+      <p><strong>dmela.idx</strong></p>
+<pre>6238
+dm1324 0 143 25 17 0 0 0 0 0 0
+dm7953 0 62 2 0 0 0 0 0 0 0
+dm7955 0 43 0 0 0 0 0 0 0 0
+dm10120 0 19 18 0 0 0 0 0 0 0
+dm5551 0 91 2 0 0 0 0 0 0 0</pre>
+      <p>The total number of subordinate nodes is stored at the very beginning of the index file. The rest of the file is structured in 11 columns. The first column is the key of the subordinate node and the following columns are the clique-degree signature of that subordinate.</p>
+
+      <p><strong>SOdmela.idx</strong></p>
+<pre>dm5571 1177 299
+dm396 1763 971 1762 970 969 968 1764 972 1754 1773
+dm395 550 551 1064 549 212 1062 1063 210 211
+dm392 593 2197
+dm391
+dm390 751 2125 503 1062 2123</pre>
+      <p>The first column is the key of the subordinate node, followed by the clique numbers it touches.</p>
+
+      <p>Finally, the alignment output file. The alignment filename will have a compound name of both networks being aligned and have the extension &lsquo;.aln&rsquo;. If the two network files being aligned are PPI1 and PPI2, then the alignment file appears as &ldquo;PPI1-PPI2.aln&rdquo; with the following format:</p>
+
+      <p><strong>PPI1-PPI2.aln</strong></p>
+<pre>ce931 dm13914
+ce939 dm6744
+ce982 dm1229
+ce5412 dm5042
+ce2610 dm7980
+ce2077 dm11210
+ce1877 dm6625
+ce1641 dm12217</pre>
+      <p>The first column is a protein that is aligned to the protein in the second column.</p>
+
+      <h2>4. Authors</h2>
+      <p>IBNAL is designed and implemented by A.&nbsp;Elmsallati, A.&nbsp;Msalati, and <a href="https://faculty.uccs.edu/jkalita/">J.&nbsp;Kalita</a> at the University of Colorado at Colorado Springs.</p>
+      <p>Please don&rsquo;t hesitate to contact the authors regarding any bugs, help, comments, feedback, and/or suggestions.</p>
+
+      <h2>5. Licensing</h2>
+      <p>IBNAL is available as free software for academic purposes only.</p>
+      <p class="disclaimer">Disclaimer: THIS SOFTWARE IS AVAILABLE &ldquo;AS IS&rdquo;, WITHOUT GUARANTEES OR WARRANTY OF ANY KIND, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. ALTHOUGH THE AUTHORS HAVE ATTEMPTED TO FIND AND CORRECT ANY BUGS IN THE FREE SOFTWARE PROGRAM, THE AUTHORS ARE NOT RESPONSIBLE FOR ANY DAMAGE OR LOSSES OF ANY KIND CAUSED BY THE USE OR MISUSE OF THIS IMPLEMENTATION. THE AUTHORS ARE UNDER NO OBLIGATION TO PROVIDE SUPPORT, SERVICE, UPGRADES, OR CORRECTIONS TO THE FREE SOFTWARE PROGRAM.</p>
+      <p>&copy;&nbsp;2016&nbsp;LINC Lab</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <address>
+        <strong>LINC Lab</strong>, University of Colorado Colorado Springs<br>
+        1420 Austin Bluffs Pkwy, Colorado Springs, CO 80918, USA<br>
+        Phone: 719-255-8227 &middot; Toll-free: 1-800-990-8227
+      </address>
+      <p><a href="https://www.uccs.edu/">uccs.edu</a></p>
+    </div>
+  </footer>
+</body>
+</html>
